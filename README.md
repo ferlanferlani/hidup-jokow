@@ -1,10 +1,10 @@
-# Fist Detector — Kepalan Tangan + Suara MP3
+# Fist Detector — Hand Gesture + MP3 Sound
 
-Program OpenCV + MediaPipe yang mendeteksi **kepalan tangan** dari webcam. Saat tangan mengepal, file MP3 akan diputar.
+An OpenCV + MediaPipe app that detects a **closed fist** from your webcam. When you clench your fist, it plays an MP3 sound.
 
-## Cara pakai
+## Setup
 
-### 1. Install dependensi
+### 1. Install dependencies
 
 ```bash
 cd hidup-jokowi
@@ -13,40 +13,50 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Siapkan file suara
+### 2. Add your sound file
 
-Letakkan file MP3 kamu di:
+Place your MP3 file at:
 
 ```
 sounds/semangat.mp3
 ```
 
-Atau gunakan path custom:
+Or pass a custom path:
 
 ```bash
-python fist_detector.py --sound /path/ke/lagu.mp3
+python fist_detector.py --sound /path/to/your-song.mp3
 ```
 
-### 3. Jalankan
+Supported formats: `.mp3`, `.wav`, `.ogg`, `.m4a`, `.aac`
+
+### 3. Run
 
 ```bash
 python fist_detector.py
 ```
 
-- Arahkan tangan ke kamera
-- **Kepalkan tangan** → suara MP3 diputar
-- Tekan **`q`** untuk keluar
+- Point your hand at the camera
+- **Clench your fist** → MP3 plays
+- Press **`q`** to quit
 
-## Opsi
+## Options
 
-| Flag | Keterangan |
-|------|------------|
-| `--sound PATH` | File MP3 custom |
-| `--camera 0` | Indeks kamera (coba `1` jika kamera tidak muncul) |
+| Flag | Description |
+|------|-------------|
+| `--sound PATH` | Custom sound file (MP3, WAV, etc.) |
+| `--camera 0` | Camera index (try `1` if the camera does not open) |
 
-## Catatan
+## macOS camera permission
 
-- Suara hanya diputar saat transisi **tangan terbuka → kepalan** (bukan terus-menerus).
-- Ada cooldown **2 detik** antar pemutaran agar tidak spam.
-- Butuh kamera dan pencahayaan cukup agar deteksi tangan akurat.
-- Menggunakan **MediaPipe Tasks API** (v0.10+) — model `gesture_recognizer.task` diunduh otomatis saat pertama kali dijalankan.
+If you see `not authorized to capture video`:
+
+1. Open **System Settings** → **Privacy & Security** → **Camera**
+2. Enable access for the app running the script (Cursor, Terminal, iTerm, or Python)
+3. Close the terminal, reopen it, and run the program again
+
+## Notes
+
+- Sound plays on the transition **open hand → closed fist** (not continuously while the fist is held).
+- There is a **2-second cooldown** between plays to avoid spam.
+- Good lighting helps hand detection accuracy.
+- Uses the **MediaPipe Tasks API** (v0.10+). The `gesture_recognizer.task` model is downloaded automatically on first run (or is already in `models/`).
